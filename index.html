@@ -7,9 +7,7 @@
 <meta name="claude:search" content="The one-page website for niisa, an open-source in-memory planning engine for AI agents. It explains what niisa does, how an agent works with it over MCP, how to install it, the scale it has been tested at and what its limits are. A near-black page in the Niisa Explorer's greens, with a swarm of small robot agents calling tools on an isometric cube of cells, like a product landing page.">
 <meta name="description" content="niisa is an open-source, in-memory multidimensional planning engine built for AI agents: cubes, hierarchies, rules and sandboxes over MCP.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%2314532d'/%3E%3Cg fill='none' stroke='%2386efac' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20c0-9 6-15 16-16-1 10-7 16-16 16z'/%3E%3Cpath d='M4 20 14 10'/%3E%3C/g%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;600&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link href="/fonts/fonts.css" rel="stylesheet">
 <style>
 /* VOICE occasion, a product's home page: calm, exact, close kin to Niisa Explorer
    IDEA a planning cube seen from above, with agents calling it from their sandboxes
@@ -301,7 +299,7 @@ footer .end{margin-left:auto}
   </div>
   <div class="notes">
     <div><h3>Your runner starts the agents</h3><p>Claude Code subagents, the OpenAI Agents SDK, LangGraph or your own script. niisa never calls a model and holds no keys.</p></div>
-    <div><h3>Conflicts are listed, never silent</h3><p>Commits run one at a time, each catching its sandbox up first. Where two agents changed one cell, both values are listed for a supervisor.</p></div>
+    <div><h3>Conflicts are listed for review</h3><p>Commits run one at a time, each catching its sandbox up first. Where two agents changed one cell, both values are listed for a supervisor.</p></div>
     <div><h3>Roles today, and in 0.1</h3><p>Today the roles are set in each agent's brief. With 0.1, each agent's own token enforces them: a drone whose role says so cannot commit.</p></div>
   </div>
 </div></section>
@@ -378,7 +376,7 @@ What I'd like to plan with niisa:
 My machine (Mac with Apple silicon, Mac with Intel, Windows, Linux):
 Agent or client I use (Claude, Cursor, OpenAI Agents SDK, other):
 GitHub username (for preview access):</pre></div>
-  <p class="note">Both buttons start an email to niisa.information@gmail.com with these questions. We use your answers only to send you preview access.</p>
+  <p class="note">Both buttons start an email to niisa.information@gmail.com with these questions. <b>Privacy:</b> we use your answers only to give you preview access and to write to you about the preview. They stay in that mailbox, are not shared or sold, and are deleted when you ask. This site is hosted on GitHub Pages, sets no cookies, runs no analytics and loads nothing from other sites.</p>
 </div></section>
 
 <section class="band" id="limits"><div class="wrap">
