@@ -1,0 +1,69 @@
+# www.niisa.io: this repository's pages, and the reference library at /docs/, built from
+# niisa-io/niisa's own Markdown with its scripts/docs_site.py. It runs on every push here and every
+# hour, so a change merged to a page there shows here within the hour. While niisa-io/niisa is
+# private the docs are left out and only the pages here are published.
+name: Site
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: website
+      - id: niisa
+        name: Fetch niisa-io/niisa if it is public
+        env:
+          GIT_TERMINAL_PROMPT: "0"
+        run: |
+          if git clone --quiet --depth 1 https://github.com/niisa-io/niisa niisa 2>/dev/null \
+             && [ -f niisa/scripts/docs_site.py ]; then
+            echo "docs=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "niisa-io/niisa is not public yet (or has no docs_site.py): publishing the pages here only"
+          fi
+      - if: steps.niisa.outputs.docs == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - if: steps.niisa.outputs.docs == 'true'
+        name: Build the docs
+        run: |
+          pip install -r niisa/scripts/docs-requirements.txt
+          python3 niisa/scripts/docs_site.py --out "$RUNNER_TEMP/docs-site"
+      - name: Put the site together
+        run: |
+          mkdir _site
+          rsync -a --exclude .git --exclude .github --exclude README.md website/ _site/
+          if [ -d "$RUNNER_TEMP/docs-site/site" ]; then cp -R "$RUNNER_TEMP/docs-site/site" _site/docs; fi
+          find _site -maxdepth 2 | sort
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4
