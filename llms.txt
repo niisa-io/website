@@ -1,0 +1,50 @@
+# niisa
+
+> niisa is an open-source, in-memory multidimensional planning engine built for AI agents. Agents build planning models (cubes, dimensions, hierarchies, rules), plan in private sandboxes and read consolidated results through MCP (the Model Context Protocol), while people oversee the work in Niisa Explorer.
+
+Status: the 0.1 preview opens to everyone in late December 2026. To try it before then, use "Join the early preview" on https://www.niisa.io/#start.
+
+## What it is for
+
+- Budgets, forecasts and P&L models that are large, consistent and multidimensional: the numbers live in niisa, so an agent works on them without holding them in its context.
+- One agent, or a swarm: a controller splits the work, workers plan slices in their own sandboxes, a manager reviews and commits.
+
+## How an agent works with it
+
+- `describe_model`: cubes, dimensions, rules and defaults.
+- `create_sandbox`: a private copy to plan in.
+- `write_cells`, `copy_slice`: numbers in, with spreads; totals and rules follow.
+- `read_slice`, `explain_cell`: check a result and where it came from.
+- `diff_sandbox`, then `commit_sandbox`: a new version of the model.
+- Models are built through MCP too: `create_model`, `load_dimension`, `add_cube`, `save_rule`, `load_data`.
+- A `guide` tool teaches a newly connected agent what niisa is, how to design a fast model, and how to run a swarm.
+
+## Structure
+
+- One server serves a models folder, every model in memory.
+- A model holds dimensions (hierarchies, elements, attributes) and cubes (cells and rules); links read across cubes and models.
+- Agents plan in sandboxes; a commit makes the next version, kept for 90 days.
+
+## Security
+
+- A token per agent (stored as a hash; expires; revoked from the next call), naming a principal (an agent or a person) with roles.
+- Roles hold grants per model (none, read, write, admin), overridden per cube. Every call is checked in the engine before it runs; a model an agent cannot see behaves as if it does not exist.
+- A sandbox belongs to the agent that opened it; a model admin can review and commit it. Every commit records who made it.
+- Local by default (127.0.0.1); MCP over HTTP needs a token on every request, and TLS off the local machine.
+
+## Scale (measured)
+
+- 1 billion cells loaded and checked, one by one, on one 23 GB Linux server.
+- One cell read, or one cell written and committed: under 0.2 s at that size.
+
+## Limits
+
+- Models live in memory on one machine: about 16 bytes a cell.
+- Restarts take minutes at size (124 s at a billion cells); open sandboxes are lost on a restart, committed work is kept.
+- Structure changes on a big model are slow: deleting an element that holds data takes minutes at 87 million cells.
+- Rights stop at models and cubes; over HTTP, bearer tokens only (no OAuth); no encryption at rest.
+- History reaches back 90 days; every call has a work budget (300 s by default) and changes nothing when over it.
+
+## Platforms
+
+macOS (Apple silicon and Intel), Linux (x86-64, Arm); Windows through Docker.
