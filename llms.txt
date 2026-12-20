@@ -35,13 +35,14 @@ Status: the 0.1 preview opens to everyone in late December 2026. To try it befor
 ## Scale (measured)
 
 - 1 billion cells loaded and checked, one by one, on one 23 GB Linux server.
-- One cell read, or one cell written and committed: under 0.2 s at that size.
+- 1 million elements in one dimension of a cube holding 10 million cells, with attributes, two hierarchies and a rule: totals checked against independent sums; restart 49 s.
+- One leaf cell read: under 0.1 s; one cell written and committed: under 0.3 s, at those sizes.
 
 ## Limits
 
 - Models live in memory on one machine: about 16 bytes a cell.
 - Restarts take minutes at size (124 s at a billion cells); open sandboxes are lost on a restart, committed work is kept.
-- Structure changes on a big model are slow: deleting an element that holds data takes minutes at 87 million cells.
+- Structure changes on a big model are slow: deleting an element that holds data takes minutes at 87 million cells, and 45 s in a dimension of a million elements.
 - Rights stop at models and cubes; over HTTP, bearer tokens only (no OAuth); no encryption at rest.
 - History reaches back 90 days; every call has a work budget (300 s by default) and changes nothing when over it.
 
