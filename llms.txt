@@ -1,6 +1,6 @@
 # niisa
 
-> niisa is an open-source, in-memory multidimensional planning engine built for AI agents. Agents build planning models (cubes, dimensions, hierarchies, rules), plan in private sandboxes and read consolidated results through MCP (the Model Context Protocol), while people oversee the work in Niisa Explorer.
+> niisa is an open-source, in-memory multidimensional planning engine built for AI agents. Agents build planning models (cubes, dimensions, hierarchies, rules), plan in private sandboxes and read consolidated results through MCP (the Model Context Protocol). Agents execute and people direct: people set the strategy, targets and assumptions and approve the plan, checking the work in Niisa Explorer, which has no grid for typing numbers in.
 
 Status: the 0.1 preview opens to everyone in late December 2026. To try it before then, use "Join the early preview" on https://www.niisa.io/#start.
 
