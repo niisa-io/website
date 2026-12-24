@@ -168,7 +168,9 @@ footer .end{margin-left:auto}
   <a href="#structure">Structure</a>
   <a href="#swarms">Swarms</a>
   <a href="#scale">Scale</a>
-  <a class="gh" href="#start">Early preview</a>
+  <a class="gh" href="#start">Get started</a>
+  <a class="gh" href="https://www.niisa.io/docs/">Docs</a>
+  <a class="gh" href="https://github.com/niisa-io/niisa">GitHub</a>
   <a class="gh" href="#limits">Security</a>
 </div></nav>
 
@@ -177,10 +179,10 @@ footer .end{margin-left:auto}
     <h1>The planning engine for AI agents</h1>
     <p class="lede">From one agent to a swarm. niisa is an open-source, in-memory multidimensional planning engine: agents build models, plan in sandboxes and read consolidated results through MCP, while people direct the work.</p>
     <div class="cta">
-      <a class="btn main" href="#start">Join the early preview</a>
-      <a class="btn alt" href="#how">How it works</a>
+      <a class="btn main" href="#start">Get started</a>
+      <a class="btn alt" href="https://github.com/niisa-io/niisa">GitHub</a>
     </div>
-    <p class="status">0.1 preview opens in late December. macOS (Apple silicon and Intel) and Linux (x86, Arm); Windows through Docker.</p>
+    <p class="status">niisa 0.1 is out (<a href="https://github.com/niisa-io/niisa/releases/tag/v0.1.0">release notes</a>). macOS (Apple silicon and Intel) and Linux (x86, Arm); Windows through Docker.</p>
   </div>
   <div class="fig" role="img" aria-label="Five agents, each in its own sandbox, call the engine tools describe_model, write_cells, read_slice, explain_cell and commit_sandbox on one shared planning cube, making a new version."><svg id="cube" viewBox="0 0 600 440" preserveAspectRatio="xMidYMid meet"></svg></div>
 </div></header>
@@ -356,8 +358,11 @@ footer .end{margin-left:auto}
 </div></section>
 
 <section class="band alt-bg" id="start"><div class="wrap">
-  <h2>Try it before it opens</h2>
-  <p class="lede">niisa 0.1 opens to everyone in late December. Before then, a few teams are trying it with their own agents. Tell us what you would plan with it, and we will send you access.</p>
+  <h2>Get started</h2>
+  <p class="lede">niisa 0.1 is out. It is early software: until 1.0 it may change incompatibly, lose data or calculate wrongly, so check its outputs before relying on them. It is free and open source under the GNU AGPL v3.</p>
+  <div class="term"><header><span>Install on macOS or Linux</span><button type="button" data-copy="inst">Copy</button></header><pre id="inst">curl -fsSL https://raw.githubusercontent.com/niisa-io/niisa/main/packaging/install.sh | sh
+niisa init
+niisa mcp-config</pre></div>
   <div class="start">
     <div>
       <h3>What you get</h3>
@@ -365,21 +370,15 @@ footer .end{margin-left:auto}
     </div>
     <div>
       <h3>Your agent, connected</h3>
-      <p>Claude Desktop, Claude Code and Cursor are set up for you; any MCP client works. A guide built into the server teaches your agent niisa on its first call.</p>
+      <p><code>niisa mcp-config</code> prints the entry for Claude, Cursor, Gemini or any MCP client. A guide built into the server teaches your agent niisa on its first call.</p>
     </div>
     <div>
       <h3>A first task</h3>
       <p>"In the Hockey Stick model, forecast December to June in a sandbox, explain your assumptions, then commit." Then watch every change in the Explorer.</p>
     </div>
   </div>
-  <div class="cta"><a class="btn main" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=niisa.information%40gmail.com&amp;su=niisa%20early%20preview&amp;body=Name%3A%0ACompany%20or%20team%3A%0AWhat%20I%27d%20like%20to%20plan%20with%20niisa%3A%0AMy%20machine%20%28Mac%20with%20Apple%20silicon%2C%20Mac%20with%20Intel%2C%20Windows%2C%20Linux%29%3A%0AAgent%20or%20client%20I%20use%20%28Claude%2C%20Cursor%2C%20OpenAI%20Agents%20SDK%2C%20other%29%3A%0AGitHub%20username%20%28for%20preview%20access%29%3A%0A" target="_blank" rel="noopener">Email us in Gmail</a><a class="btn alt" href="mailto:niisa.information@gmail.com?subject=niisa%20early%20preview&amp;body=Name%3A%0ACompany%20or%20team%3A%0AWhat%20I%27d%20like%20to%20plan%20with%20niisa%3A%0AMy%20machine%20%28Mac%20with%20Apple%20silicon%2C%20Mac%20with%20Intel%2C%20Windows%2C%20Linux%29%3A%0AAgent%20or%20client%20I%20use%20%28Claude%2C%20Cursor%2C%20OpenAI%20Agents%20SDK%2C%20other%29%3A%0AGitHub%20username%20%28for%20preview%20access%29%3A%0A">Use my mail app</a></div>
-  <div class="term"><header><span>Or send an email yourself to <b id="addr">niisa.information@gmail.com</b></span><button type="button" data-copy="addr">Copy</button></header><pre class="pw">Name:
-Company or team:
-What I'd like to plan with niisa:
-My machine (Mac with Apple silicon, Mac with Intel, Windows, Linux):
-Agent or client I use (Claude, Cursor, OpenAI Agents SDK, other):
-GitHub username (for preview access):</pre></div>
-  <p class="note">Both buttons start an email to niisa.information@gmail.com with these questions. <b>Privacy:</b> we use your answers only to give you preview access and to write to you about the preview. They stay in that mailbox, are not shared or sold, and are deleted when you ask. This site is hosted on GitHub Pages, sets no cookies, runs no analytics and loads nothing from other sites.</p>
+  <div class="cta"><a class="btn main" href="https://github.com/niisa-io/niisa">GitHub</a><a class="btn alt" href="https://www.niisa.io/docs/">Docs</a></div>
+  <p class="note">Questions and bug reports go to <a href="https://github.com/niisa-io/niisa/issues">issues</a> and <a href="https://github.com/niisa-io/niisa/discussions">Discussions</a>. This site is hosted on GitHub Pages, sets no cookies, runs no analytics and loads nothing from other sites.</p>
 </div></section>
 
 <section class="band" id="limits"><div class="wrap">
@@ -443,8 +442,8 @@ GitHub username (for preview access):</pre></div>
 
 <section class="band alt-bg"><div class="wrap">
   <h2>Open stays open</h2>
-  <p class="lede">No feature that is open today will become paid. When the repository opens, support is through GitHub Issues, and vulnerabilities are reported privately, as its security policy describes.</p>
-  <div class="cta"><a class="btn main" href="#start">Join the early preview</a></div>
+  <p class="lede">No feature that is open today will become paid. Support is through GitHub Issues, and vulnerabilities are reported privately, as its security policy describes.</p>
+  <div class="cta"><a class="btn main" href="#start">Get started</a></div>
 </div></section>
 
 <footer class="band"><div class="wrap">
