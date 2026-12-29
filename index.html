@@ -164,6 +164,7 @@ footer .end{margin-left:auto}
 <body>
 <nav><div class="wrap">
   <a class="logo" href="#top"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#86efac" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20c0-9 6-15 16-16-1 10-7 16-16 16z"/><path d="M4 20 14 10"/></svg>niisa</a>
+  <a href="#new">What's new</a>
   <a href="#how">How it works</a>
   <a href="#structure">Structure</a>
   <a href="#swarms">Swarms</a>
@@ -182,10 +183,26 @@ footer .end{margin-left:auto}
       <a class="btn main" href="#start">Get started</a>
       <a class="btn alt" href="https://github.com/niisa-io/niisa">GitHub</a>
     </div>
-    <p class="status">niisa 0.1 is out (<a href="https://github.com/niisa-io/niisa/releases/tag/v0.1.0">release notes</a>). macOS (Apple silicon and Intel) and Linux (x86, Arm); Windows through Docker.</p>
+    <p class="status">niisa 0.2 is out (<a href="#new">what's new</a>, <a href="https://github.com/niisa-io/niisa/releases/tag/v0.2.0">release notes</a>). macOS (Apple silicon and Intel) and Linux (x86, Arm); Windows through Docker.</p>
   </div>
   <div class="fig" role="img" aria-label="Five agents, each in its own sandbox, call the engine tools describe_model, write_cells, read_slice, explain_cell and commit_sandbox on one shared planning cube, making a new version."><svg id="cube" viewBox="0 0 600 440" preserveAspectRatio="xMidYMid meet"></svg></div>
 </div></header>
+
+<section class="band" id="new"><div class="wrap">
+  <h2>What's new in 0.2</h2>
+  <p class="lede">Security inside a model, sandboxes that survive a restart, and the first map of everything a server holds. The full list is in the <a href="https://github.com/niisa-io/niisa/releases/tag/v0.2.0">release notes</a>.</p>
+  <div class="notes">
+    <div><h3>Rights on elements and cells</h3><p>Grants on elements and shared subsets, and rights rules that read them from a cube, so a regional agent sees and writes only its region. Cells it cannot change come back marked read only. With no grants, calculation runs exactly as fast as before.</p></div>
+    <div><h3>Access in one step</h3><p><code>niisa access on</code> sets up the access store with you as admin. The Explorer's Security tab shows each role's rights on a model, element by element.</p></div>
+    <div><h3>Sandboxes survive a restart</h3><p>An open sandbox comes back after a restart, a kill or a crash, exactly as its agent last saw it, so a long swarm run does not lose its unfinished work.</p></div>
+    <div><h3>Display formats</h3><p><code>#,##0</code>, <code>0.0%</code> and currency formats on measures, shown in each viewer's locale, in the Explorer's grid and in what agents read.</p></div>
+    <div><h3>The map</h3><p>Every model on a server as an island in the Explorer: wider with more memory, taller with more rules, with links as tracks the way the numbers flow. Inside a model, cube by cube.</p></div>
+    <div><h3>REST API</h3><p>Every tool is also a plain HTTP endpoint, with a generated OpenAPI description, a table endpoint for reporting tools and a small Python client, for pipelines and tools that do not speak MCP.</p></div>
+    <div><h3>Issues an agent can file</h3><p><code>report_issue</code> and <code>niisa report</code> write a ready-to-file issue: the version, the model's shape and the failing call, with no values unless the person agrees. Nothing is sent anywhere.</p></div>
+    <div><h3>Faster on big dimensions</h3><p>At a million elements and 10 million cells, one write takes 0.03 s and adding, moving or deleting one element under 5 s. Saving to disk now gives way to agents' writes.</p></div>
+    <div><h3>A server that answers at once</h3><p>After a restart the server answers straight away; each model serves as soon as it has opened, while the others are still loading.</p></div>
+  </div>
+</div></section>
 
 <section class="band alt-bg"><div class="wrap">
   <h2>Agents reason well. They should not hold the numbers.</h2>
@@ -305,7 +322,7 @@ footer .end{margin-left:auto}
   <div class="notes">
     <div><h3>Your runner starts the agents</h3><p>Claude Code subagents, the OpenAI Agents SDK, LangGraph or your own script. niisa never calls a model and holds no keys.</p></div>
     <div><h3>Conflicts are listed for review</h3><p>Commits run one at a time, each catching its sandbox up first. Where two agents changed one cell, both values are listed for a supervisor.</p></div>
-    <div><h3>Roles today, and in 0.1</h3><p>Today the roles are set in each agent's brief. With 0.1, each agent's own token enforces them: a drone whose role says so cannot commit.</p></div>
+    <div><h3>Roles the engine enforces</h3><p>Each agent's own token carries its role: a drone whose role says so cannot commit, and grants can keep it to its own region's elements.</p></div>
   </div>
 </div></section>
 
@@ -359,7 +376,7 @@ footer .end{margin-left:auto}
 
 <section class="band alt-bg" id="start"><div class="wrap">
   <h2>Get started</h2>
-  <p class="lede">niisa 0.1 is out. It is early software: until 1.0 it may change incompatibly, lose data or calculate wrongly, so check its outputs before relying on them. It is free and open source under the GNU AGPL v3.</p>
+  <p class="lede">niisa 0.2 is out. It is early software: until 1.0 it may change incompatibly, lose data or calculate wrongly, so check its outputs before relying on them. It is free and open source under the GNU AGPL v3.</p>
   <div class="term"><header><span>Install on macOS or Linux</span><button type="button" data-copy="inst">Copy</button></header><pre id="inst">curl -fsSL https://raw.githubusercontent.com/niisa-io/niisa/main/packaging/install.sh | sh
 niisa init
 niisa mcp-config</pre></div>
@@ -405,7 +422,7 @@ niisa mcp-config</pre></div>
       <h3>How access works</h3>
       <ul>
         <li><b>A token per agent.</b> niisa keeps only its hash. It expires (90 days unless set otherwise) and can be narrowed to some models or to reading; revoked, it is refused from the next call.</li>
-        <li><b>Rights per model, and per cube.</b> None, read, write or admin on a model; a cube's grant overrides it. A model an agent cannot see behaves as if it does not exist.</li>
+        <li><b>Rights per model, cube, element and cell.</b> None, read, write or admin on a model; a cube's grant overrides it; grants on elements and shared subsets, and rights rules, reach the cells. A model an agent cannot see behaves as if it does not exist.</li>
       </ul>
     </div>
     <div>
@@ -429,9 +446,9 @@ niisa mcp-config</pre></div>
       <h3>Limits today</h3>
       <ul>
         <li><b>In memory, on one machine:</b> about 16 bytes a cell; the machine's RAM bounds model size.</li>
-        <li><b>Restarts take minutes at size</b> (124 s at a billion cells), and <b>open sandboxes are lost on a restart;</b> committed work is kept.</li>
-        <li><b>Structure changes on a big model are slow:</b> deleting an element that holds data takes minutes at 87 million cells, and 45 s in a dimension of a million elements.</li>
-        <li><b>Rights stop at models and cubes;</b> no element or cell rights, and no sign-in (OAuth) over HTTP.</li>
+        <li><b>Restarts take minutes at size</b> (124 s at a billion cells); committed work and open sandboxes are kept.</li>
+        <li><b>Structure changes on a big model are slow:</b> deleting an element that holds data takes minutes at 87 million cells, and up to 5 s in a dimension of a million elements.</li>
+        <li><b>Bearer tokens only;</b> no sign-in (OAuth) over HTTP.</li>
         <li><b>History reaches back 90 days.</b></li>
         <li><b>Every call has a work budget</b> (300 s by default) and changes nothing when over it.</li>
         <li><b>No encryption at rest.</b></li>
