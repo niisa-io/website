@@ -2,7 +2,7 @@
 
 > niisa is an open-source, in-memory multidimensional planning engine built for AI agents. Agents build planning models (cubes, dimensions, hierarchies, rules), plan in private sandboxes and read consolidated results through MCP (the Model Context Protocol). Agents execute and people direct: people set the strategy, targets and assumptions and approve the plan, checking the work in Niisa Explorer, which has no grid for typing numbers in.
 
-Status: niisa 0.1 is released (December 2026); it is early software and may change incompatibly before 1.0: https://github.com/niisa-io/niisa. Install on macOS or Linux: curl -fsSL https://raw.githubusercontent.com/niisa-io/niisa/main/packaging/install.sh | sh, then niisa init and niisa mcp-config. Reference: https://www.niisa.io/docs/.
+Status: niisa 0.2 is released (security on elements and cells, sandboxes that survive a restart, display formats, the map, a REST API; see https://www.niisa.io/#new); it is early software and may change incompatibly before 1.0: https://github.com/niisa-io/niisa. Install on macOS or Linux: curl -fsSL https://raw.githubusercontent.com/niisa-io/niisa/main/packaging/install.sh | sh, then niisa init and niisa mcp-config. Reference: https://www.niisa.io/docs/.
 
 ## What it is for
 
@@ -28,22 +28,22 @@ Status: niisa 0.1 is released (December 2026); it is early software and may chan
 ## Security
 
 - A token per agent (stored as a hash; expires; revoked from the next call), naming a principal (an agent or a person) with roles.
-- Roles hold grants per model (none, read, write, admin), overridden per cube. Every call is checked in the engine before it runs; a model an agent cannot see behaves as if it does not exist.
+- Roles hold grants per model (none, read, write, admin), overridden per cube; inside a model, grants on elements and shared subsets, and rights rules, reach the cells. Every call is checked in the engine before it runs; a model an agent cannot see behaves as if it does not exist.
 - A sandbox belongs to the agent that opened it; a model admin can review and commit it. Every commit records who made it.
 - Local by default (127.0.0.1); MCP over HTTP needs a token on every request, and TLS off the local machine.
 
 ## Scale (measured)
 
 - 1 billion cells loaded and checked, one by one, on one 23 GB Linux server.
-- 1 million elements in one dimension of a cube holding 10 million cells, with attributes, two hierarchies and a rule: totals checked against independent sums; restart 49 s.
+- 1 million elements in one dimension of a cube holding 10 million cells, with attributes, two hierarchies and a rule: totals checked against independent sums; restart 33 s.
 - One leaf cell read: under 0.1 s; one cell written and committed: under 0.3 s, at those sizes.
 
 ## Limits
 
 - Models live in memory on one machine: about 16 bytes a cell.
-- Restarts take minutes at size (124 s at a billion cells); open sandboxes are lost on a restart, committed work is kept.
-- Structure changes on a big model are slow: deleting an element that holds data takes minutes at 87 million cells, and 45 s in a dimension of a million elements.
-- Rights stop at models and cubes; over HTTP, bearer tokens only (no OAuth); no encryption at rest.
+- Restarts take minutes at size (124 s at a billion cells); committed work and open sandboxes are kept.
+- Structure changes on a big model are slow: deleting an element that holds data takes minutes at 87 million cells, and up to 5 s in a dimension of a million elements.
+- Rights reach models, cubes, elements and cells; over HTTP, bearer tokens only (no OAuth); no encryption at rest.
 - History reaches back 90 days; every call has a work budget (300 s by default) and changes nothing when over it.
 
 ## Platforms
