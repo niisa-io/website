@@ -183,7 +183,7 @@ footer .end{margin-left:auto}
       <a class="btn main" href="#start">Get started</a>
       <a class="btn alt" href="https://github.com/niisa-io/niisa">GitHub</a>
     </div>
-    <p class="status">niisa 0.2.1 is out (<a href="#new">what's new</a>, <a href="https://github.com/niisa-io/niisa/releases/tag/v0.2.1">release notes</a>). macOS (Apple silicon and Intel) and Linux (x86, Arm); Windows through Docker.</p>
+    <p class="status">niisa 0.2.2 is out (<a href="#new">what's new</a>, <a href="https://github.com/niisa-io/niisa/releases/tag/v0.2.2">release notes</a>). macOS (Apple silicon and Intel) and Linux (x86, Arm); Windows through Docker.</p>
   </div>
   <div class="fig" role="img" aria-label="Five agents, each in its own sandbox, call the engine tools describe_model, write_cells, read_slice, explain_cell and commit_sandbox on one shared planning cube, making a new version."><svg id="cube" viewBox="0 0 600 440" preserveAspectRatio="xMidYMid meet"></svg></div>
 </div></header>
@@ -191,6 +191,7 @@ footer .end{margin-left:auto}
 <section class="band" id="new"><div class="wrap">
   <h2>What's new in 0.2</h2>
   <p class="lede">Security inside a model, sandboxes that survive a restart, and the first map of everything a server holds. The full list is in the <a href="https://github.com/niisa-io/niisa/releases/tag/v0.2.0">release notes</a>.</p>
+  <p><strong>0.2.2:</strong> a file's row for an element that has been deleted is now refused; before, it was reported as loaded but its value went missing (<a href="https://github.com/niisa-io/niisa/releases/tag/v0.2.2">release notes</a>).</p>
   <p><strong>0.2.1:</strong> <code>uvx niisa</code> with no command now serves MCP when a client starts it, so installs from directories that leave out <code>connect --start</code> work; the <a href="https://www.niisa.io/docs/rest-api/">REST API docs</a> give every call with an example (<a href="https://github.com/niisa-io/niisa/releases/tag/v0.2.1">release notes</a>).</p>
   <div class="notes">
     <div><h3>Rights on elements and cells</h3><p>Grants on elements and shared subsets, and rights rules that read them from a cube, so a regional agent sees and writes only its region. Cells it cannot change come back marked read only. With no grants, calculation runs exactly as fast as before.</p></div>
